@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="UI Automation Suite" verbose="1">
+
+    <parameter name="environment" value="test"/>
+
+    <test name="Web Tests" preserve-order="true">
+        <parameter name="browser" value="chrome"/>
+
+        <groups>
+            <define name="all">
+                <include name="web"/>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </define>
+            <run>
+                <include name="all"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="com.wikiTest.tests.web.WikipediaWebTests"/>
+        </classes>
+    </test>
+
+    <test name="Mobile Tests" preserve-order="true">
+        <parameter name="platform" value="android"/>
+
+        <groups>
+            <define name="mobile-all">
+                <include name="mobile"/>
+                <include name="smoke"/>
+            </define>
+            <run>
+                <include name="mobile-all"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="com.wikiTest.tests.mobile.WikipediaMobileTests"/>
+        </classes>
+    </test>
+
+</suite>
